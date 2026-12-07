@@ -1,5 +1,11 @@
+<script lang="ts">
+    import type { PageProps } from "./$types";
+
+    let { data }: PageProps = $props();
+</script>
+
 <svelte:head>
-    <title>notes title</title>
+    <title>my stickies | note</title>
 </svelte:head>
 
 <a href="/todos">
@@ -7,24 +13,27 @@
     back to the board
 </a>
 
-<form class="sticky yellow" style="margin-top: 24px; padding: 24px;">
+<form class="sticky {data.note.color}" style="margin-top: 24px; padding: 24px;" method="POST" action="?/save">
     <p>
         category:
         <select name="category">
-            <option>no category</option>
-            <option>5117</option>
-            <option>5609</option>
-            <option>4115</option>
-            <option selected>research</option>
+            <option value="">no category</option>
+            {#each data.categories as category}
+                <option value={category.name} selected={category.name === data.note.categoryName}>{category.name}</option>
+            {/each}
         </select>
     </p>
 
     <p>note</p>
-    <textarea name="text" rows="6" style="width: 100%; box-sizing: border-box;">read 3 papers on mixed-initiative interfaces + write a one-paragraph summary of each before thursday's lab meeting</textarea>
+    <textarea name="text" rows="6" style="width: 100%; box-sizing: border-box;" value={data.note.text} required></textarea>
 
     <p>
         <button type="button">Delete note</button>
-        <button type="button">Mark done</button>
+        {#if data.note.done}
+            <span>this note is done</span>
+        {:else}
+            <button type="submit" formaction="?/markDone">Mark done</button>
+        {/if}
         <button type="submit" class="btn">Save</button>
     </p>
 </form>
