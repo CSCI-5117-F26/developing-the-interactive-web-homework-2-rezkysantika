@@ -17,8 +17,8 @@
         </a>
     </h2>
     <ul id="menu">
-        <li><a class:active={page.url.pathname === "/todos"} href="/todos">To Do</a></li>
-        <li><a class:active={page.url.pathname === "/done"} href="/done">Done</a></li>
+        <li><a class:active={page.url.pathname.startsWith("/todos")} href="/todos">To Do</a></li>
+        <li><a class:active={page.url.pathname.startsWith("/done")} href="/done">Done</a></li>
     </ul>
 
     <button type="button" class="logout-button" command="show-modal" commandfor="logout-dialog">

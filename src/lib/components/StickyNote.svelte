@@ -62,6 +62,11 @@
         text-decoration: underline;
     }
 
+    .note-card.done {
+        background-color: #f7f7f5;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+    }
+
     .done .note-text {
         color: #555555;
         text-decoration: line-through;

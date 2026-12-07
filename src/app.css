@@ -29,6 +29,9 @@ h1, h2, h3 {
 .green { background-color: #d6f0c2; border-top-color: #7bbf52; }
 .pink { background-color: #ffd3df; border-top-color: #ee7f9e; }
 .blue { background-color: #cfe4ff; border-top-color: #6ea6ec; }
+.red { background-color: #ffd4ce; border-top-color: #ed7668; }
+.purple { background-color: #e8dcfe; border-top-color: #ba93f2; }
+.brown { background-color: #efe5d2; border-top-color: #bea87c; }
 
 .btn {
     display: inline-flex;
@@ -63,14 +66,13 @@ h1, h2, h3 {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-bottom: 20px;
     padding: 8px 8px 8px 16px;
     border-radius: 3px;
     background-color: white;
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 8px 18px -10px rgba(0, 0, 0, 0.25);
 }
 
-.quick-add input {
+.quick-add input[type="text"] {
     flex: 1 1 260px;
     min-width: 0;
     height: 48px;
@@ -86,4 +88,82 @@ h1, h2, h3 {
     background-color: transparent;
     border: 1px solid #1f1f1f;
     color: #1f1f1f;
+}
+
+.quick-add select {
+    height: 44px;
+    padding: 0 10px;
+    border: 1px solid #d6d4cf;
+    border-radius: 4px;
+    background-color: white;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    color: #1f1f1f;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.chip-black {
+    background-color: #1f1f1f;
+    color: white;
+}
+
+.chip.current {
+    border: 2px solid #1f1f1f;
+    font-weight: 700;
+}
+
+.new-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px dashed #8a8780;
+    border-radius: 4px;
+    font-size: 14px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.swatch {
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.swatch:checked {
+    box-shadow: 0 0 0 2px white, 0 0 0 4px #1f1f1f;
+}
+
+.color-dot {
+    width: 18px;
+    height: 18px;
+    box-sizing: border-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+.title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
 }
