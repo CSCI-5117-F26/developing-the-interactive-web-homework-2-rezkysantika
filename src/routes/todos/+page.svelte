@@ -1,21 +1,24 @@
 <script lang="ts">
     import StickyNote from "#lib/components/StickyNote.svelte";
+    import type { PageProps } from "./$types";
+
+    let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
     <title>my stickies | to do</title>
 </svelte:head>
 
-<p>
-    <a href="/todos">all</a> |
-    <a href="/todos/5117">5117</a> |
-    <a href="/todos/5609">5609</a> |
-    <a href="/todos/4115">4115</a> |
-    <a href="/todos/research">research</a>
+<p style="display: flex; flex-wrap: wrap; gap: 6px;">
+    <strong>all</strong>
+    {#each data.categories as category}
+        <span>|</span>
+        <a href="/todos/{category.name}">{category.name}</a>
+    {/each}
 </p>
 
-<form class="quick-add">
-    <input name="name" placeholder="category name" />
+<form class="quick-add" method="POST" action="?/createCategory">
+    <input name="name" placeholder="category name" required />
     <select name="color">
         <option>yellow</option>
         <option>pink</option>
@@ -26,22 +29,23 @@
     <button type="submit" class="btn">Add category</button>
 </form>
 
-<form class="quick-add">
-    <input name="text" placeholder="write something down..." />
+<form class="quick-add" method="POST" action="?/createNote">
+    <input name="text" placeholder="write something down..." required />
     <select name="category">
-        <option>no category</option>
-        <option>5117</option>
-        <option>5609</option>
-        <option>4115</option>
-        <option>research</option>
+        <option value="">no category</option>
+        {#each data.categories as category}
+            <option value={category.name}>{category.name}</option>
+        {/each}
     </select>
     <button type="submit" class="btn">Add note</button>
 </form>
 
-<p>Notes</p>
+<p>{data.notes.length} notes</p>
 
 <section class="note-grid">
-    <StickyNote note={{ id: "1", text: "read 3 papers on mixed-initiative interfaces", done: false, categoryName: "research", color: "yellow" }} />
-    <StickyNote note={{ id: "2", text: "fill in hw2 README fields", done: false, categoryName: "5117", color: "green" }} />
-    <StickyNote note={{ id: "3", text: "study for quiz 6", done: false, categoryName: "4115", color: "blue" }} />
+    {#each data.notes as note}
+        <StickyNote note={note} />
+    {:else}
+        <p>nothing here yet, write something down!</p>
+    {/each}
 </section>
