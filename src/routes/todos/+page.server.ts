@@ -1,4 +1,5 @@
 import { redirect } from "@sveltejs/kit";
+import { ObjectId } from "mongodb";
 import { db } from "#lib/mongo.server.js";
 
 export async function load({ locals }) {
@@ -66,6 +67,18 @@ export const actions = {
             category: category,
             userId: locals.user.id,
         });
+
+        redirect(303, "/todos");
+    },
+
+    markDone: async ({ request, locals }) => {
+        const formData = await request.formData();
+        const id = String(formData.get("id"));
+
+        await db.collection("notes").updateOne(
+            { _id: new ObjectId(id), userId: locals.user.id },
+            { $set: { done: true } }
+        );
 
         redirect(303, "/todos");
     },

@@ -7,16 +7,22 @@
         {#if note.done}
             <span class="check"><i class="fa-solid fa-square-check"></i></span>
         {:else}
-            <button class="check" type="button" aria-label="Mark done: {note.text}">
-                <i class="fa-regular fa-square"></i>
-            </button>
+            <form method="POST" action="?/markDone">
+                <input type="hidden" name="id" value={note.id} />
+                <button class="check" type="submit" aria-label="Mark done: {note.text}">
+                    <i class="fa-regular fa-square"></i>
+                </button>
+            </form>
         {/if}
         <a class="note-text" href="/todo/{note.id}">{note.text}</a>
     </div>
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; padding: 0 8px 10px 48px; font-size: 13px; color: #555555;">
         <span>{note.categoryName}</span>
         {#if note.done}
-            <button class="put-back" type="button">put back</button>
+            <form method="POST" action="?/restore">
+                <input type="hidden" name="id" value={note.id} />
+                <button class="restore" type="submit">restore</button>
+            </form>
         {/if}
     </div>
 </div>
@@ -61,7 +67,7 @@
         text-decoration: line-through;
     }
 
-    .put-back {
+    .restore {
         padding: 8px;
         border: none;
         background: none;
