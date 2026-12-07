@@ -52,7 +52,7 @@ export const actions = {
             userId: locals.user.id,
         });
 
-        redirect(303, "/todos/" + params.category);
+        redirect(303, "/todos/" + encodeURIComponent(params.category));
     },
 
     markDone: async ({ request, params, locals }) => {
@@ -64,6 +64,39 @@ export const actions = {
             { $set: { done: true } }
         );
 
-        redirect(303, "/todos/" + params.category);
+        redirect(303, "/todos/" + encodeURIComponent(params.category));
+    },
+
+    renameCategory: async ({ request, params, locals }) => {
+        const formData = await request.formData();
+        const newName = String(formData.get("name"));
+
+        const sameName = await db.collection("categories").findOne({ name: newName, userId: locals.user.id });
+        if (sameName !== null) {
+            redirect(303, "/todos/" + encodeURIComponent(params.category));
+        }
+
+        await db.collection("categories").updateOne(
+            { name: params.category, userId: locals.user.id },
+            { $set: { name: newName } }
+        );
+
+        await db.collection("notes").updateMany(
+            { category: params.category, userId: locals.user.id },
+            { $set: { category: newName } }
+        );
+
+        redirect(303, "/todos/" + encodeURIComponent(newName));
+    },
+
+    deleteCategory: async ({ params, locals }) => {
+        await db.collection("categories").deleteOne({ name: params.category, userId: locals.user.id });
+
+        await db.collection("notes").updateMany(
+            { category: params.category, userId: locals.user.id },
+            { $set: { category: "" } }
+        );
+
+        redirect(303, "/todos");
     },
 };

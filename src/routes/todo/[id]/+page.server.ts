@@ -61,4 +61,10 @@ export const actions = {
 
         redirect(303, "/done");
     },
+
+    delete: async ({ params, locals }) => {
+        await db.collection("notes").deleteOne({ _id: new ObjectId(params.id), userId: locals.user.id });
+
+        redirect(303, "/todos");
+    },
 };

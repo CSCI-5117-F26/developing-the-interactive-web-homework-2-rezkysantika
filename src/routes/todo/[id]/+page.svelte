@@ -28,7 +28,7 @@
     <textarea name="text" rows="6" style="width: 100%; box-sizing: border-box;" value={data.note.text} required></textarea>
 
     <p>
-        <button type="button">Delete note</button>
+        <button type="submit" formaction="?/delete">Delete note</button>
         {#if data.note.done}
             <span>this note is done</span>
         {:else}
