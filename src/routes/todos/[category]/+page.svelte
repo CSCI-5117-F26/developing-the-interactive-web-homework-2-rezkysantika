@@ -1,21 +1,28 @@
 <script lang="ts">
     import StickyNote from "#lib/components/StickyNote.svelte";
+    import type { PageProps } from "./$types";
+
+    let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
-    <title>my stickies | research</title>
+    <title>my stickies | {data.category.name}</title>
 </svelte:head>
 
-<p>
-    <a href="/todos">all</a> |
-    <a href="/todos/5117">5117</a> |
-    <a href="/todos/5609">5609</a> |
-    <a href="/todos/4115">4115</a> |
-    <strong>research</strong>
+<p style="display: flex; flex-wrap: wrap; gap: 6px;">
+    <a href="/todos">all</a>
+    {#each data.categories as category}
+        <span>|</span>
+        {#if category.name === data.category.name}
+            <strong>{category.name}</strong>
+        {:else}
+            <a href="/todos/{category.name}">{category.name}</a>
+        {/if}
+    {/each}
 </p>
 
 <form class="quick-add">
-    <input name="name" value="research" />
+    <input name="name" value={data.category.name} />
     <button type="submit" class="btn">Save</button>
 </form>
 
@@ -26,14 +33,18 @@
     </button>
 </form>
 
-<form class="quick-add" style="margin-top: 20px;">
-    <input name="text" placeholder="write something down..." />
-    <span>research</span>
+<form class="quick-add" style="margin-top: 20px;" method="POST" action="?/createNote">
+    <input name="text" placeholder="write something down..." required />
+    <span>{data.category.name}</span>
     <button type="submit" class="btn">Add note</button>
 </form>
 
-<p>2 notes</p>
+<p>{data.notes.length} notes</p>
+
 <section class="note-grid">
-    <StickyNote note={{ id: "1", text: "read 3 papers on mixed-initiative interfaces", done: false, categoryName: "research", color: "yellow" }} />
-    <StickyNote note={{ id: "7", text: "update interface for the user study", done: false, categoryName: "research", color: "yellow" }} />
+    {#each data.notes as note}
+        <StickyNote note={note} />
+    {:else}
+        <p>nothing in {data.category.name} yet!</p>
+    {/each}
 </section>
