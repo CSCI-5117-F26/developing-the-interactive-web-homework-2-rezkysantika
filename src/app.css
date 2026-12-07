@@ -81,3 +81,9 @@ h1, h2, h3 {
     font-size: 17px;
     color: #1f1f1f;
 }
+
+.btn-light {
+    background-color: transparent;
+    border: 1px solid #1f1f1f;
+    color: #1f1f1f;
+}
