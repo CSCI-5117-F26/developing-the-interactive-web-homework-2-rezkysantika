@@ -9,9 +9,10 @@ Please fill out all of the following sections to help us grade your submission:
 https://my-stickies.vercel.app/
 
 ## Challenge Task
-* I started the challenge task: [yes/no]
-* I completed the challenge task: [yes/no]
+* I started the challenge task: yes
+* I completed the challenge task: yes
 
 
 ## Any Extra Notes?
-Fill in this with anything else you would like us to know about your submission.
+I used this repo for my refernce for the SSO, I picked Google
+https://github.com/TencentEdgeOne/sveltekit-better-auth-template/tree/main
